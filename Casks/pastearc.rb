@@ -14,14 +14,14 @@ version "1.1.0"
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
   depends_on arch: :arm64
 
   app "PasteArc.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/PasteArc.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-crs", "{{appdir}}/PasteArc.app"]
   end
 
   zap trash: [
